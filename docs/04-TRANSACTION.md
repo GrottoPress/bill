@@ -18,6 +18,8 @@ The ledger is immutable -- once transactions are recorded, they are never update
      include Bill::InvoiceTransactionSource
      include Bill::ReceiptTransactionSource
 
+     #include Bill::BelongsToUser
+
      skip_default_columns
      primary_key id : Int64
 

@@ -8,6 +8,7 @@
    class InvoiceItem < BaseModel
      # ...
      include Bill::InvoiceItem
+     #include Bill::BelongsToInvoice
 
      table :invoice_items do
        # You may add more columns here

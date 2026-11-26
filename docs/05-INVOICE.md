@@ -23,6 +23,10 @@ See <https://en.wikipedia.org/wiki/Invoice>
      # ...
      include Bill::Invoice
 
+     #include Bill::BelongsToUser
+     #include Bill::HasManyCreditNotes
+     #include Bill::HasManyInvoiceItems
+
      table :invoices do
        # You may add more columns here
      end

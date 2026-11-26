@@ -11,6 +11,9 @@ See <https://en.wikipedia.org/wiki/Credit_note>
      # ...
      include Bill::CreditNote
 
+     #include Bill::BelongsToInvoice
+     #include Bill::HasManyCreditNoteItems
+
      table :credit_notes do
        # You may add more columns here
      end

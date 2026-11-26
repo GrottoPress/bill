@@ -10,6 +10,7 @@ See <https://en.wikipedia.org/wiki/Receipt>
    class Receipt < BaseModel
      # ...
      include Bill::Receipt
+     #include Bill::BelongsToUser
 
      table :receipts do
        # You may add more columns here
