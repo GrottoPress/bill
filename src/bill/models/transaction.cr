@@ -4,16 +4,20 @@ module Bill::Transaction
 
     # include Bill::BelongsToUser
 
+    include Lucille::Polymorphic
+
+    polymorphic_columns :type, :source
+
     {% if Avram::Model.all_subclasses.any?(&.name.== :CreditNote.id) %}
-      include Bill::CreditNoteTransactionSource
+      polymorphic_belongs_to credit_note : CreditNote
     {% end %}
 
     {% if Avram::Model.all_subclasses.any?(&.name.== :Invoice.id) %}
-      include Bill::InvoiceTransactionSource
+      polymorphic_belongs_to invoice : Invoice
     {% end %}
 
     {% if Avram::Model.all_subclasses.any?(&.name.== :Receipt.id) %}
-      include Bill::ReceiptTransactionSource
+      polymorphic_belongs_to receipt : Receipt
     {% end %}
 
     column amount : Amount

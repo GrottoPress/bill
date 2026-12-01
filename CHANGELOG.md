@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Changed
 - Bump `lucille` shard to v1.7
+- Move `Transaction`'s polymorphic associations to `Lucille::Polymorphic`
+
+### Removed
+- Remove `Bill::CreditNoteTransactionSource`
+- Remove `Bill::InvoiceTransactionSource`
+- Remove `Bill::ReceiptTransactionSource`
 
 ## [0.22.0] - 2026-09-03
 
