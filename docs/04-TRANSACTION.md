@@ -84,6 +84,8 @@ The ledger is immutable -- once transactions are recorded, they are never update
          ALTER COLUMN counter
          SET DEFAULT NEXTVAL('transactions_counter_sequence');
          SQL
+
+       create_index :transactions, [:source_id, :source]
      end
 
      def rollback
