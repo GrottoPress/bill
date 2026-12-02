@@ -10,7 +10,7 @@ module Bill::InvoicesLedger
 
     private struct Invoices
       def initialize(@ledger : Bill::Ledger)
-        @type = TransactionType.new(:invoice)
+        @type = TransactionSource.new(:invoice)
       end
 
       def balance(

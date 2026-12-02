@@ -3,11 +3,11 @@ module Bill::RefundPayment # Transaction::SaveOperation
     needs receipt : Receipt?
 
     before_save do
-      set_type
+      set_source
       set_credit
       set_user_id
       set_amount
-      set_source
+      set_source_id
       set_default_description
 
       validate_amount_lte_receipt
@@ -16,8 +16,8 @@ module Bill::RefundPayment # Transaction::SaveOperation
 
     include Bill::CreateTransaction
 
-    private def set_type
-      type.value = TransactionType.new(:receipt)
+    private def set_source
+      source.value = TransactionSource.new(:receipt)
     end
 
     private def set_credit
@@ -33,9 +33,9 @@ module Bill::RefundPayment # Transaction::SaveOperation
       receipt.try { |receipt| user_id.value = receipt.user_id }
     end
 
-    private def set_source
+    private def set_source_id
       receipt.try do |receipt|
-        source.value = receipt.id.to_s
+        source_id.value = receipt.id.to_s
       end
     end
 

@@ -10,7 +10,7 @@ describe Bill::CreateDirectReceipt do
       user_id: user.id,
       description: description,
       amount: amount,
-      type: :invoice,
+      source: :invoice,
       status: :open
     })) do |_, transaction|
       transaction.should be_a(Transaction)
@@ -19,7 +19,7 @@ describe Bill::CreateDirectReceipt do
       transaction.try do |transaction|
         transaction.user_id.should eq(user.id)
         transaction.description.should eq(description)
-        transaction.type.should eq(TransactionType.new(:receipt))
+        transaction.source.should eq(TransactionSource.new(:receipt))
         transaction.amount.should eq(-amount)
         transaction.status.should eq(TransactionStatus.new(:open))
       end

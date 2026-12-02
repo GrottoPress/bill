@@ -11,6 +11,8 @@ class SetTransactionsSource::V20240602185213 < Avram::Migrator::Migration::V1
   end
 
   def rollback
-    TransactionQuery.new.update(source: nil)
+    execute <<-SQL
+      UPDATE transactions SET source = NULL;
+      SQL
   end
 end

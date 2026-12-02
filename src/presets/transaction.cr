@@ -5,7 +5,7 @@
 require "./common"
 
 include Bill::TransactionStatus
-include Bill::TransactionType
+include Bill::TransactionSource
 
 class Transaction::BaseQuery
   include Bill::TransactionQuery

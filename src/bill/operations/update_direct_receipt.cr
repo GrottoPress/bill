@@ -2,7 +2,7 @@
 module Bill::UpdateDirectReceipt # Transaction::SaveOperation
   macro included
     before_save do
-      set_type
+      set_source
       set_credit
     end
 
@@ -12,8 +12,8 @@ module Bill::UpdateDirectReceipt # Transaction::SaveOperation
 
     include Bill::UpdateTransaction
 
-    private def set_type
-      type.value = TransactionType.new(:receipt)
+    private def set_source
+      source.value = TransactionSource.new(:receipt)
     end
 
     private def set_credit

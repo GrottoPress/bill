@@ -7,30 +7,30 @@ describe Bill::InvoicesLedger do
 
       TransactionFactory.create &.user_id(user.id)
         .created_at(3.days.ago)
-        .type(:invoice)
+        .source(:invoice)
         .status(:open)
         .amount(11)
 
       TransactionFactory.create &.user_id(user.id)
-        .type(:invoice)
+        .source(:invoice)
         .status(:draft)
         .amount(49)
 
       TransactionFactory.create &.user_id(user.id)
-        .type(:receipt)
+        .source(:receipt)
         .status(:open)
         .amount(-12)
 
       user_2 = UserFactory.create &.email("aa@bb.cc")
 
       TransactionFactory.create &.user_id(user_2.id)
-        .type(:invoice)
+        .source(:invoice)
         .status(:open)
         .amount(-21)
 
       TransactionFactory.create &.user_id(user_2.id)
         .created_at(3.days.from_now)
-        .type(:invoice)
+        .source(:invoice)
         .status(:open)
         .amount(22)
 

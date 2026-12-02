@@ -12,10 +12,10 @@ module Bill::CreateFinalizedCreditNoteTransaction
         user_id: credit_note.invoice!.user_id,
         credit: true,
         description: credit_note_description(credit_note),
-        type: TransactionType.new(:credit_note),
+        source: TransactionSource.new(:credit_note),
         status: TransactionStatus.new(:open),
         amount: amount,
-        source: credit_note.id.to_s
+        source_id: credit_note.id.to_s
       )
     end
   end

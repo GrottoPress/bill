@@ -4,7 +4,7 @@ describe Bill::CreateTransaction do
   it "creates credit transaction" do
     description = "New credit transaction"
     amount = 45
-    type = TransactionType.new(:receipt)
+    type = TransactionSource.new(:receipt)
     user = UserFactory.create
     receipt_id = 4
 
@@ -14,8 +14,8 @@ describe Bill::CreateTransaction do
         credit: true,
         description: description,
         amount: amount,
-        source: receipt_id,
-        type: :receipt
+        source_id: receipt_id,
+        source: :receipt
       }),
       counter: 467
     ) do |_, transaction|
@@ -25,7 +25,7 @@ describe Bill::CreateTransaction do
       transaction.try do |transaction|
         transaction.user_id.should eq(user.id)
         transaction.description.should eq(description)
-        transaction.type.should eq(type)
+        transaction.source.should eq(type)
         transaction.amount.should eq(-amount)
         transaction.reference.should eq("TRN467")
         transaction.receipt_id.should eq(receipt_id)
@@ -36,7 +36,7 @@ describe Bill::CreateTransaction do
   it "creates debit transaction" do
     description = "New debit transaction"
     amount = 43
-    type = TransactionType.new(:invoice)
+    type = TransactionSource.new(:invoice)
     user = UserFactory.create
     invoice_id = 4
 
@@ -46,8 +46,8 @@ describe Bill::CreateTransaction do
         credit: false,
         description: description,
         amount: amount,
-        source: invoice_id,
-        type: :invoice
+        source_id: invoice_id,
+        source: :invoice
       }),
       counter: 467
     ) do |_, transaction|
@@ -57,7 +57,7 @@ describe Bill::CreateTransaction do
       transaction.try do |transaction|
         transaction.user_id.should eq(user.id)
         transaction.description.should eq(description)
-        transaction.type.should eq(type)
+        transaction.source.should eq(type)
         transaction.amount.should eq(amount)
         transaction.reference.should eq("TRN467")
         transaction.invoice_id.should eq(invoice_id)

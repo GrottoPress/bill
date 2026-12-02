@@ -6,7 +6,7 @@ class TransactionFactory < Avram::Factory
   private def set_defaults
     description "New invoice"
     amount 22
-    type :invoice
+    source :invoice
     status :draft
     created_at Time.utc
   end

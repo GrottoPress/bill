@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased] - 
 
 ### Changed
+- Rename `Transaction#source` column to `#source_id`
+- Rename `Transaction#type` column to `#source`
+- Rename `TransactionType` enum to `TransactionSource`
 - Bump `lucille` shard to v1.7
 - Move `Transaction`'s polymorphic associations to `Lucille::Polymorphic`
 

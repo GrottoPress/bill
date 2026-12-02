@@ -32,7 +32,7 @@ describe Bill::UpdateDirectSalesReceipt do
       }]
     ))
 
-    TransactionQuery.new.type(:receipt).none?.should be_true
+    TransactionQuery.new.source(:receipt).none?.should be_true
 
     UpdateDirectSalesReceipt.update(
       invoice,
@@ -46,7 +46,7 @@ describe Bill::UpdateDirectSalesReceipt do
 
     TransactionQuery.new
       .user_id(user.id)
-      .type(:receipt)
+      .source(:receipt)
       .is_finalized
       .none?
       .should(be_false)

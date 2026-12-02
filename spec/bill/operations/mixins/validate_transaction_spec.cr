@@ -1,7 +1,13 @@
 require "../../../spec_helper"
 
 private class SaveTransaction < Transaction::SaveOperation
-  permit_columns :user_id, :amount, :description, :reference, :status, :type
+  permit_columns :user_id,
+    :amount,
+    :description,
+    :reference,
+    :source,
+    :source_id,
+    :status
 
   include Bill::ValidateTransaction
 end
@@ -12,7 +18,7 @@ describe Bill::ValidateTransaction do
       amount: 22,
       description: "New transaction",
       status: :open,
-      type: :invoice
+      source: :invoice
     })) do |operation, transaction|
       transaction.should be_nil
 
@@ -25,7 +31,7 @@ describe Bill::ValidateTransaction do
       user_id: UserFactory.create.id,
       amount: 33,
       status: :open,
-      type: :invoice,
+      source: :invoice,
     })) do |operation, transaction|
       transaction.should be_nil
 
@@ -39,7 +45,7 @@ describe Bill::ValidateTransaction do
       user_id: UserFactory.create.id,
       description: "New transaction",
       status: :open,
-      type: :invoice,
+      source: :invoice,
     })) do |operation, transaction|
       transaction.should be_nil
 
@@ -52,7 +58,7 @@ describe Bill::ValidateTransaction do
       user_id: UserFactory.create.id,
       description: "New transaction",
       amount: 44,
-      type: :invoice,
+      source: :invoice,
     })) do |operation, transaction|
       transaction.should be_nil
 
@@ -60,7 +66,7 @@ describe Bill::ValidateTransaction do
     end
   end
 
-  it "requires type" do
+  it "requires source" do
     SaveTransaction.create(fake_params(transaction: {
       user_id: UserFactory.create.id,
       description: "New transaction",
@@ -69,7 +75,7 @@ describe Bill::ValidateTransaction do
     })) do |operation, transaction|
       transaction.should be_nil
 
-      operation.type.should have_error("operation.error.type_required")
+      operation.source.should have_error("operation.error.source_required")
     end
   end
 
@@ -79,7 +85,7 @@ describe Bill::ValidateTransaction do
       description: "New transaction",
       amount: 0,
       status: :open,
-      type: :invoice,
+      source: :invoice,
     })) do |operation, transaction|
       transaction.should be_nil
 
@@ -93,7 +99,7 @@ describe Bill::ValidateTransaction do
       description: "New transaction",
       amount: 33,
       status: :open,
-      type: :invoice,
+      source: :invoice,
     })) do |operation, transaction|
       transaction.should be_nil
 
@@ -113,7 +119,7 @@ describe Bill::ValidateTransaction do
       amount: 33,
       reference: reference,
       status: :open,
-      type: :invoice,
+      source: :invoice,
     })) do |operation, transaction|
       transaction.should be_nil
 
@@ -130,7 +136,7 @@ describe Bill::ValidateTransaction do
       amount: 33,
       reference: "123",
       status: :open,
-      type: :invoice,
+      source: :invoice,
     })) do |operation, transaction|
       transaction.should be_nil
 

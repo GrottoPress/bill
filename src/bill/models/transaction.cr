@@ -6,7 +6,7 @@ module Bill::Transaction
 
     include Lucille::Polymorphic
 
-    polymorphic_columns :type, :source
+    polymorphic_columns :source, :source_id
 
     {% if Avram::Model.all_subclasses.any?(&.name.== :CreditNote.id) %}
       polymorphic_belongs_to credit_note : CreditNote
@@ -22,9 +22,9 @@ module Bill::Transaction
 
     column amount : Amount
     column description : String
-    column source : String? # Polymorphic Invoice/Receipt/CreditNote ID
+    column source_id : String? # Polymorphic Invoice/Receipt/CreditNote ID
     column status : TransactionStatus
-    column type : TransactionType
+    column source : TransactionSource
 
     delegate :draft?, :open?, :finalized?, to: status
 

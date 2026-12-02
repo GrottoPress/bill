@@ -8,7 +8,7 @@ describe Bill::UpdateDirectReceipt do
       .amount(-20)
       .description("Awesome transaction")
       .status(:draft)
-      .type(:receipt)
+      .source(:receipt)
 
     new_user = UserFactory.create &.email("some@one.now")
     new_description = "Another transaction"
@@ -21,14 +21,14 @@ describe Bill::UpdateDirectReceipt do
       credit: false,
       description: new_description,
       status: new_status,
-      type: :invoice
+      source: :invoice
     })) do |operation, updated_transaction|
       operation.saved?.should be_true
 
       updated_transaction.amount.should eq(-new_amount)
       updated_transaction.description.should eq(new_description)
       updated_transaction.status.should eq(new_status)
-      updated_transaction.type.should eq(TransactionType.new(:receipt))
+      updated_transaction.source.should eq(TransactionSource.new(:receipt))
       updated_transaction.user_id.should eq(new_user.id)
     end
   end
@@ -39,7 +39,7 @@ describe Bill::UpdateDirectReceipt do
 
     transaction = TransactionFactory.create &.user_id(user.id)
       .amount(-amount)
-      .type(:receipt)
+      .source(:receipt)
 
     invoice = CreateInvoice.create!(fake_params(
       invoice: {

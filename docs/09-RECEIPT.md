@@ -393,7 +393,7 @@ See <https://en.wikipedia.org/wiki/Receipt>
    - `user_id`
    - `amount : Amount`
    - `description : String`
-   - `source : String?`
+   - `source_id : String?`
 
    You may skip this action if building an API.
 

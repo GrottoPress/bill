@@ -18,7 +18,7 @@ describe Bill::CreateDirectSalesReceipt do
       }]
     ))
 
-    TransactionQuery.new.type(:receipt).none?.should be_true
+    TransactionQuery.new.source(:receipt).none?.should be_true
 
     CreateDirectSalesReceipt.create(fake_params(
       invoice: {
@@ -45,7 +45,7 @@ describe Bill::CreateDirectSalesReceipt do
 
     TransactionQuery.new
       .user_id(user.id)
-      .type(:receipt)
+      .source(:receipt)
       .is_finalized
       .none?
       .should(be_false)

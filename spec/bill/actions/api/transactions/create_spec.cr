@@ -8,7 +8,7 @@ describe Bill::Api::Transactions::Create do
         user_id: UserFactory.create.id,
         description: "New transaction",
         credit: true,
-        type: :invoice,
+        source: :invoice,
         amount: 3
       }
     )

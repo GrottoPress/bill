@@ -14,7 +14,7 @@ module Bill::Ledger
 
     def balance(
       transactions : Array(Bill::Transaction),
-      type : TransactionType,
+      type : TransactionSource,
       from : Time? = nil,
       till : Time? = nil
     )
@@ -23,14 +23,14 @@ module Bill::Ledger
 
     def balance(
       transactions : Array(Bill::Transaction),
-      types : Indexable(TransactionType)? = nil,
+      types : Indexable(TransactionSource)? = nil,
       from : Time? = nil,
       till : Time? = nil
     )
       raise_if_start_gt_end(from, till)
 
       transactions = transactions.select(&.finalized?)
-      transactions = transactions.select(&.type.in? types) if types
+      transactions = transactions.select(&.source.in? types) if types
       transactions = transactions.select(&.created_at.>= from) if from
       transactions = transactions.select(&.created_at.<= till) if till
 
@@ -39,7 +39,7 @@ module Bill::Ledger
 
     def balance(
       user : Bill::HasManyTransactions,
-      type : TransactionType,
+      type : TransactionSource,
       from : Time? = nil,
       till : Time? = nil
     )
@@ -48,7 +48,7 @@ module Bill::Ledger
 
     def balance(
       user : Bill::HasManyTransactions,
-      types : Indexable(TransactionType)? = nil,
+      types : Indexable(TransactionSource)? = nil,
       from : Time? = nil,
       till : Time? = nil
     )
@@ -56,7 +56,7 @@ module Bill::Ledger
     end
 
     def balance!(
-      type : TransactionType,
+      type : TransactionSource,
       from : Time? = nil,
       till : Time? = nil
     )
@@ -65,7 +65,7 @@ module Bill::Ledger
 
     def balance!(
       user : Bill::HasManyTransactions?,
-      type : TransactionType,
+      type : TransactionSource,
       from : Time? = nil,
       till : Time? = nil
     )
@@ -74,7 +74,7 @@ module Bill::Ledger
 
     def balance!(
       user : Bill::HasManyTransactions? = nil,
-      types : Indexable(TransactionType)? = nil,
+      types : Indexable(TransactionSource)? = nil,
       from : Time? = nil,
       till : Time? = nil
     )
@@ -82,7 +82,7 @@ module Bill::Ledger
 
       query = user ? user.transactions_query : TransactionQuery.new
       query = query.is_finalized
-      query = query.type.in(types.to_a) if types
+      query = query.source.in(types.to_a) if types
       query = query.created_at.gte(from) if from
       query = query.created_at.lte(till) if till
 
@@ -91,7 +91,7 @@ module Bill::Ledger
 
     def balance!(
       user_id,
-      type : TransactionType,
+      type : TransactionSource,
       from : Time? = nil,
       till : Time? = nil
     )
@@ -100,14 +100,14 @@ module Bill::Ledger
 
     def balance!(
       user_id,
-      types : Indexable(TransactionType)? = nil,
+      types : Indexable(TransactionSource)? = nil,
       from : Time? = nil,
       till : Time? = nil
     )
       raise_if_start_gt_end(from, till)
 
       query = TransactionQuery.new.user_id(user_id).is_finalized
-      query = query.type.in(types.to_a) if types
+      query = query.source.in(types.to_a) if types
       query = query.created_at.gte(from) if from
       query = query.created_at.lte(till) if till
 

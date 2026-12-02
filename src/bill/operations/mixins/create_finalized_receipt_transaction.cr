@@ -10,10 +10,10 @@ module Bill::CreateFinalizedReceiptTransaction
         user_id: receipt.user_id,
         credit: true,
         description: receipt.description,
-        type: TransactionType.new(:receipt),
+        source: TransactionSource.new(:receipt),
         status: TransactionStatus.new(:open),
         amount: receipt.amount,
-        source: receipt.id.to_s
+        source_id: receipt.id.to_s
       )
     end
   end

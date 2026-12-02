@@ -34,9 +34,9 @@ The ledger is immutable -- once transactions are recorded, they are never update
    - `counter : Int64`
    - `description : String`
    - `reference : String?`
-   - `source : String?`
+   - `source : TransactionSource` (enum)
+   - `source_id : String?`
    - `status : TransactionStatus` (enum)
-   - `type : TransactionType` (enum)
 
    You may add other columns and associations specific to your application.
 
@@ -69,9 +69,9 @@ The ledger is immutable -- once transactions are recorded, they are never update
          add created_at : Time
          add description : String
          add reference : String?, unique: true
-         add source : String?
+         add source : String
+         add source_id : String?
          add status : String
-         add type : String
          # ...
        end
 
@@ -186,9 +186,9 @@ The ledger is immutable -- once transactions are recorded, they are never update
    - `amount : Amount` (or `amount_mu : Float64`)
    - `credit : Bool` (whether this is a *credit* transaction, or *debit* otherwise)
    - `description : String`
-   - `source : String?`
+   - `source : TransactionSource` (enum)
+   - `source_id : String?`
    - `status : TransactionStatus` (enum)
-   - `type : TransactionType` (enum)
 
    You may skip this action if building an API.
 
@@ -243,9 +243,9 @@ The ledger is immutable -- once transactions are recorded, they are never update
    - `amount : Amount` (or `amount_mu : Float64`)
    - `credit : Bool` (whether this is a *credit* transaction, or *debit* otherwise)
    - `description : String`
-   - `source : String?`
+   - `source : TransactionSource` (enum)
+   - `source_id : String?`
    - `status : TransactionStatus` (enum)
-   - `type : TransactionType` (enum)
 
    You may skip this action if building an API.
 

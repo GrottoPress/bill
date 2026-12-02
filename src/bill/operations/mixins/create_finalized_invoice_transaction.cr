@@ -12,10 +12,10 @@ module Bill::CreateFinalizedInvoiceTransaction
         user_id: invoice.user_id,
         credit: false,
         description: invoice_description(invoice),
-        type: TransactionType.new(:invoice),
+        source: TransactionSource.new(:invoice),
         status: TransactionStatus.new(:open),
         amount: amount,
-        source: invoice.id.to_s
+        source_id: invoice.id.to_s
       )
     end
   end

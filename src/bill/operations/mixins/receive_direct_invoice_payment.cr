@@ -54,7 +54,7 @@ module Bill::ReceiveDirectInvoicePayment
 
     private def mark_invoice_as_paid(transaction : Bill::Transaction)
       return unless TransactionStatus.now_finalized?(status)
-      return unless transaction.type.receipt?
+      return unless transaction.source.receipt?
 
       invoice.try do |invoice|
         return unless invoice.net_amount == -transaction.amount

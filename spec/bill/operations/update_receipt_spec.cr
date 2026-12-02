@@ -38,7 +38,7 @@ describe Bill::UpdateReceipt do
 
     TransactionQuery.new
       .user_id(new_user.id)
-      .type(:receipt)
+      .source(:receipt)
       .is_finalized
       .none?
       .should(be_false)

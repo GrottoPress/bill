@@ -7,7 +7,7 @@ describe Bill::Transactions::Create do
       transaction: {
         user_id: UserFactory.create.id,
         description: "New transaction",
-        type: :invoice,
+        source: :invoice,
         credit: false,
         amount: 3
       }

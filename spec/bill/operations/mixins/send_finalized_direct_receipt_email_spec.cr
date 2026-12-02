@@ -1,7 +1,13 @@
 require "../../../spec_helper"
 
 private class SaveTransaction < Transaction::SaveOperation
-  permit_columns :user_id, :amount, :description, :reference, :status, :type
+  permit_columns :user_id,
+    :amount,
+    :description,
+    :reference,
+    :source,
+    :source_id,
+    :status
 
   include Bill::SendFinalizedDirectReceiptEmail
 
@@ -14,7 +20,7 @@ describe Bill::SendFinalizedDirectReceiptEmail do
       user_id: UserFactory.create.id,
       description: "New receipt",
       amount: 65,
-      type: :receipt,
+      source: :receipt,
       status: :open
     })) do |operation, transaction|
       transaction.should be_a(Transaction)
@@ -31,7 +37,7 @@ describe Bill::SendFinalizedDirectReceiptEmail do
     user = UserFactory.create
 
     transaction = TransactionFactory.create &.user_id(user.id)
-      .type(:receipt)
+      .source(:receipt)
       .status(:draft)
 
     SaveTransaction.update(transaction, fake_params(transaction: {
@@ -52,7 +58,7 @@ describe Bill::SendFinalizedDirectReceiptEmail do
       user_id: UserFactory.create.id,
       description: "New credit note",
       amount: 65,
-      type: :credit_note,
+      source: :credit_note,
       status: :open
     })) do |operation, transaction|
       transaction.should be_a(Transaction)

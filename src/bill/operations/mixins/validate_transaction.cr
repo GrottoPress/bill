@@ -6,7 +6,7 @@ module Bill::ValidateTransaction
       validate_amount_required
       validate_description_required
       validate_status_required
-      validate_type_required
+      validate_source_required
       validate_user_id_required
 
       validate_amount_not_zero
@@ -37,8 +37,9 @@ module Bill::ValidateTransaction
         message: Rex.t(:"operation.error.status_required")
     end
 
-    private def validate_type_required
-      validate_required type, message: Rex.t(:"operation.error.type_required")
+    private def validate_source_required
+      validate_required source,
+        message: Rex.t(:"operation.error.source_required")
     end
 
     private def validate_amount_not_zero

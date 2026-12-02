@@ -10,7 +10,7 @@ module Bill::CreditNotesLedger
 
     struct CreditNotes
       def initialize(@ledger : Bill::Ledger)
-        @type = TransactionType.new(:credit_note)
+        @type = TransactionSource.new(:credit_note)
       end
 
       def balance(

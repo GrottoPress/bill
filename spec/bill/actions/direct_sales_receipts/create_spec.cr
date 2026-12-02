@@ -26,7 +26,7 @@ describe Bill::DirectSalesReceipts::Create do
 
     TransactionQuery.new
       .user_id(user.id)
-      .type(:receipt)
+      .source(:receipt)
       .is_finalized
       .none?
       .should(be_false)
